@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .game-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-right: auto;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .game-area {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .canvas-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #canvas { display: block; }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 19, 0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    #overlay.hidden { display: none; }
+
+    #overlay-title { font-size: 1.75rem; font-weight: 700; }
+    #overlay-msg { color: var(--muted); }
+
+    #start-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    #start-btn:hover { background: var(--accent-hover); }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 110px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .panel-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .panel-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .next-label {
+      color: var(--muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 6px;
+    }
+
+    #next-canvas {
+      display: block;
+      border-radius: 4px;
+    }
+
+    .controls-hint {
+      color: var(--muted);
+      font-size: 0.75rem;
+      line-height: 1.8;
+    }
+    .controls-hint b { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="game-layout">
+    <div class="top-bar">
+      <a class="back-link" href="../../index.html">← Library</a>
+    </div>
+
+    <div class="game-area">
+      <div class="canvas-wrapper">
+        <canvas id="canvas"></canvas>
+        <div id="overlay">
+          <div id="overlay-title">Tetris</div>
+          <div id="overlay-msg">Clear lines to score points</div>
+          <button id="start-btn">Start</button>
+        </div>
+      </div>
+
+      <div class="sidebar">
+        <div class="panel">
+          <div class="panel-label">Score</div>
+          <div class="panel-value" id="score">0</div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">Best</div>
+          <div class="panel-value" id="high-score">0</div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">Level</div>
+          <div class="panel-value" id="level">1</div>
+        </div>
+        <div class="panel">
+          <div class="panel-label">Lines</div>
+          <div class="panel-value" id="lines">0</div>
+        </div>
+
+        <div class="panel">
+          <div class="next-label">Next</div>
+          <canvas id="next-canvas"></canvas>
+        </div>
+
+        <div class="panel controls-hint">
+          <b>← →</b> Move<br>
+          <b>↑ / X</b> Rotate<br>
+          <b>↓</b> Soft drop<br>
+          <b>Space</b> Hard drop<br>
+          <b>Z</b> Rotate CCW
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

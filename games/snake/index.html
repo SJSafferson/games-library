@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .game-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px;
+      gap: 20px;
+    }
+
+    .top-bar {
+      width: 400px;
+      max-width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-link {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-right: auto;
+    }
+
+    .back-link:hover { color: var(--text); }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .stat span {
+      color: var(--text);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    #canvas {
+      display: block;
+    }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 15, 19, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    #overlay.hidden { display: none; }
+
+    #overlay-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    #overlay-msg {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    #start-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+
+    #start-btn:hover { background: var(--accent-hover); }
+
+    .difficulty {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .diff-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .diff-btn.active,
+    .diff-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .controls-hint {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-layout">
+    <div class="top-bar">
+      <a class="back-link" href="../../index.html">← Library</a>
+      <div class="stat">Score <span id="score">0</span></div>
+      <div class="stat">Best <span id="high-score">0</span></div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="canvas"></canvas>
+      <div id="overlay">
+        <div id="overlay-title">Snake</div>
+        <div id="overlay-msg">Use arrow keys or WASD to move</div>
+        <div class="difficulty">
+          <button class="diff-btn" data-diff="easy">Easy</button>
+          <button class="diff-btn active" data-diff="medium">Medium</button>
+          <button class="diff-btn" data-diff="hard">Hard</button>
+        </div>
+        <button id="start-btn">Start</button>
+      </div>
+    </div>
+
+    <div class="controls-hint">Arrow keys / WASD &nbsp;·&nbsp; Swipe on mobile</div>
+  </div>
+
+  <script src="snake.js"></script>
+</body>
+</html>

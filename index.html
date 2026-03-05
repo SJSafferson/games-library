@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Library</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    header {
+      margin-bottom: 48px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+      text-decoration: none;
+      display: block;
+      color: var(--text);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      color: var(--text);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Game Library</h1>
+      <p>A collection of classic browser games.</p>
+    </header>
+
+    <div class="grid" id="game-grid">
+      <a class="card" href="games/snake/index.html">
+        <div class="card-icon">🐍</div>
+        <h2>Snake</h2>
+        <p>Guide the snake to eat food and grow. Don't hit the walls or yourself.</p>
+        <span class="badge">Arrow Keys</span>
+      </a>
+
+      <a class="card" href="games/tetris/index.html">
+        <div class="card-icon">🟦</div>
+        <h2>Tetris</h2>
+        <p>Stack falling pieces and clear lines before the board fills up.</p>
+        <span class="badge">Arrow Keys</span>
+      </a>
+
+      <a class="card" href="games/space-invaders/index.html">
+        <div class="card-icon">👾</div>
+        <h2>Space Invaders</h2>
+        <p>Defend Earth from waves of aliens. Watch out for the UFO.</p>
+        <span class="badge">Arrow Keys</span>
+      </a>
+
+      <!-- More games can be added here -->
+    </div>
+  </div>
+</body>
+</html>

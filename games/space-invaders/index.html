@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Invaders</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .game-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+      gap: 16px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 480px;
+      max-width: 100%;
+    }
+
+    .back-link { color: var(--muted); font-size: 0.875rem; margin-right: auto; }
+    .back-link:hover { color: var(--text); }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .stat span { color: var(--text); font-weight: 600; margin-left: 4px; }
+
+    .canvas-wrapper {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #canvas { display: block; }
+
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,15,19,0.88);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    #overlay.hidden { display: none; }
+
+    #overlay-title { font-size: 1.75rem; font-weight: 700; }
+    #overlay-msg   { color: var(--muted); }
+
+    .score-table {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .score-table span { color: var(--text); font-weight: 600; }
+
+    #start-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    #start-btn:hover { background: var(--accent-hover); }
+
+    .mobile-controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .ctrl-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 1.2rem;
+      width: 60px;
+      height: 52px;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      transition: background 0.1s;
+    }
+    .ctrl-btn:active { background: var(--border); }
+
+    .ctrl-btn.fire {
+      background: var(--accent);
+      border-color: var(--accent);
+      width: 80px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .ctrl-btn.fire:active { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <div class="game-layout">
+    <div class="top-bar">
+      <a class="back-link" href="../../index.html">← Library</a>
+      <div class="stat">Score <span id="score">0</span></div>
+      <div class="stat">Best <span id="high-score">0</span></div>
+      <div class="stat">Wave <span id="wave">1</span></div>
+      <div class="stat">Lives <span id="lives">3</span></div>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="canvas"></canvas>
+      <div id="overlay">
+        <div id="overlay-title">Space Invaders</div>
+        <div id="overlay-msg">Destroy the alien fleet</div>
+        <div class="score-table">
+          <div>Pink alien &nbsp;<span>30 pts</span></div>
+          <div>Blue alien &nbsp;<span>20 pts</span></div>
+          <div>Green alien <span>10 pts</span></div>
+          <div>UFO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span>100 pts</span></div>
+        </div>
+        <button id="start-btn">Start</button>
+      </div>
+    </div>
+
+    <div class="mobile-controls">
+      <button class="ctrl-btn" id="btn-left">&#8592;</button>
+      <button class="ctrl-btn fire" id="btn-fire">FIRE</button>
+      <button class="ctrl-btn" id="btn-right">&#8594;</button>
+    </div>
+  </div>
+
+  <script src="space-invaders.js"></script>
+</body>
+</html>
